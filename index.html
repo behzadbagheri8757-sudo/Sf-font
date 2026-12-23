@@ -49,7 +49,7 @@ function faDigits(s){return String(s).replace(/\d/g,function(d){return '\u06F0\u
 function fmt(v){var n=String(v).replace(/[^\d]/g,'');if(!n)n='0';n=n.replace(/\B(?=(\d{3})+(?!\d))/g,'\u066C');return faDigits(n)}
 function render(){
 var txt=fmt(document.getElementById('num').value);
-var fam=document.getElementById('font').value;
+var fam=document.getElementById('font').value.replace(/"/g,"'");
 var tn=document.getElementById('tnum').checked?'tabular-nums':'normal';
 var h='<tr><th>وزن</th>'+sizes.map(function(s){return '<th>'+s+'px</th>'}).join('')+'</tr>';
 weights.forEach(function(w){

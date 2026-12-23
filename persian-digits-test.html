@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تست ارقام فارسی در همه وزن‌ها و اندازه‌ها</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Noto+Sans+Arabic:wght@100..900&family=Cairo:wght@200..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fam:-apple-system,system-ui,"SF Arabic","SF Pro Text",sans-serif;--c:#111;--bg:#fff;--line:rgba(60,60,67,.18);--mut:rgba(60,60,67,.7)}
+@media (prefers-color-scheme:dark){:root{--c:#fff;--bg:#000;--line:rgba(255,255,255,.18);--mut:rgba(235,235,245,.6)}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--c);font-family:-apple-system,system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:14px}
+.controls input,.controls select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.controls input{width:150px;direction:ltr;text-align:center}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:var(--mut);background:rgba(120,120,128,.08)}
+td.n{font-family:var(--fam);font-variant-numeric:tabular-nums;line-height:1.3}
+td.w{font-size:12px;color:var(--mut);font-family:-apple-system,system-ui,sans-serif}
+.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>ارقام فارسی در همه‌ی وزن‌ها و اندازه‌ها</h1>
+<div class="controls">
+<label>عدد: <input id="num" value="178000" inputmode="numeric"></label>
+<label>فونت:
+<select id="font">
+<option value='"Vazirmatn",sans-serif'>Vazirmatn (۱۰۰ تا ۹۰۰)</option>
+<option value='"Noto Sans Arabic",sans-serif'>Noto Sans Arabic (۱۰۰ تا ۹۰۰)</option>
+<option value='"Cairo",sans-serif'>Cairo (۲۰۰ تا ۹۰۰)</option>
+<option value='"IBM Plex Sans Arabic",sans-serif'>IBM Plex Sans Arabic (۱۰۰ تا ۷۰۰)</option>
+<option value='-apple-system,system-ui,sans-serif'>فونت سیستم آیفون</option>
+<option value='"Geeza Pro",sans-serif'>Geeza Pro</option>
+</select></label>
+<label><input type="checkbox" id="tnum" checked style="width:auto"> tabular-nums</label>
+</div>
+<div class="wrap"><table id="t"></table></div>
+<p class="note">برای دیدن وزن‌های مختلف اینترنت لازم است، چون فونت‌ها از Google Fonts لود می‌شوند. فونت سیستم آیفون و Geeza Pro فقط همان وزن‌های ثابتی را دارند که خود iOS برای خط عربی می‌دهد و ممکن است همه‌ی ردیف‌ها شبیه هم دیده شوند. اگر یک فونت ردیف‌هایش یکسان بود، یعنی آن فونت لود نشده یا آن وزن را ندارد.</p>
+<script>
+var sizes=[11,12,13,15,17,22,28];
+var weights=[100,200,300,400,500,600,700,800,900];
+var names={100:'Thin',200:'Ultralight',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Heavy',900:'Black'};
+function faDigits(s){return String(s).replace(/\d/g,function(d){return '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.charAt(d)})}
+function fmt(v){var n=String(v).replace(/[^\d]/g,'');if(!n)n='0';n=n.replace(/\B(?=(\d{3})+(?!\d))/g,'\u066C');return faDigits(n)}
+function render(){
+var txt=fmt(document.getElementById('num').value);
+var fam=document.getElementById('font').value;
+var tn=document.getElementById('tnum').checked?'tabular-nums':'normal';
+var h='<tr><th>وزن</th>'+sizes.map(function(s){return '<th>'+s+'px</th>'}).join('')+'</tr>';
+weights.forEach(function(w){
+h+='<tr><td class="w">'+w+' · '+names[w]+'</td>'+sizes.map(function(s){
+return '<td class="n" style="font-family:'+fam+';font-weight:'+w+';font-size:'+s+'px;font-variant-numeric:'+tn+'">'+txt+'</td>'}).join('')+'</tr>';
+});
+document.getElementById('t').innerHTML=h;
+}
+['num','font','tnum'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
+render();
+</script>
+</body>
+</html>

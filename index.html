@@ -3,63 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تست ارقام فارسی در همه وزن‌ها و اندازه‌ها</title>
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&family=Cairo:wght@200..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+<title>مقایسه فونت‌ها با متن و اعداد</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&family=Noto+Kufi+Arabic:wght@100..900&family=Cairo:wght@200..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Tajawal:wght@200;300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
 <style>
-:root{--fam:-apple-system,system-ui,"SF Arabic","SF Pro Text",sans-serif;--c:#111;--bg:#fff;--line:rgba(60,60,67,.18);--mut:rgba(60,60,67,.7)}
-@media (prefers-color-scheme:dark){:root{--c:#fff;--bg:#000;--line:rgba(255,255,255,.18);--mut:rgba(235,235,245,.6)}}
-body{margin:0;padding:16px;background:var(--bg);color:var(--c);font-family:-apple-system,system-ui,sans-serif}
-h1{font-size:18px;margin:0 0 12px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:14px}
-.controls input,.controls select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
-.controls input{width:150px;direction:ltr;text-align:center}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-th{font-size:12px;font-weight:500;color:var(--mut);background:rgba(120,120,128,.08)}
-td.n{font-family:var(--fam);font-variant-numeric:tabular-nums;line-height:1.3}
-td.w{font-size:12px;color:var(--mut);font-family:-apple-system,system-ui,sans-serif}
-.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
+:root{--c:#111;--bg:#f2f2f7;--card:#fff;--line:rgba(60,60,67,.16);--mut:rgba(60,60,67,.7);--blue:#0a84ff;--red:#e5484d}
+@media (prefers-color-scheme:dark){:root{--c:#fff;--bg:#000;--card:#1c1c1e;--line:rgba(255,255,255,.16);--mut:rgba(235,235,245,.6)}}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:var(--bg);color:var(--c);font-family:-apple-system,system-ui,sans-serif}
+h1{font-size:17px;margin:0 0 10px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:13px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.bar label{display:flex;gap:6px;align-items:center}
+.bar input[type=range]{width:120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:10px;font-family:-apple-system,system-ui,sans-serif}
+.ok{color:#30a46c}.no{color:var(--red)}
+.sample{font-weight:var(--w);font-variant-numeric:var(--tn)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 9px;min-width:0}
+.kpi small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.kpi b{display:block;font-size:17px;font-weight:var(--w);white-space:nowrap;margin:3px 0}
+.kpi i{font-style:normal;font-size:11px;color:var(--mut);font-weight:400}
+.goal{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.goal .t{font-size:13px;color:var(--mut);margin-bottom:6px}
+.goal .v{font-size:17px;font-weight:var(--w)}
+.goal .v span{font-size:12px;color:var(--mut)}
+.goal .r{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:13px}
+.goal .r b{font-weight:var(--w)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.row .n{font-weight:var(--w);font-size:15px}
+.row .late{color:var(--red);font-size:12px}
+p{margin:12px 0 0;font-size:14px;line-height:1.9;font-weight:400}
+.big{font-size:28px;font-weight:var(--w);margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
-<h1>ارقام فارسی در همه‌ی وزن‌ها و اندازه‌ها</h1>
-<div class="controls">
-<label>عدد: <input id="num" value="178000" inputmode="numeric"></label>
-<label>فونت:
-<select id="font">
-<option value='-apple-system,system-ui,sans-serif'>فونت سیستم آیفون</option>
-<option value='"Vazirmatn",sans-serif'>Vazirmatn (jsDelivr)</option>
-<option value='"Noto Sans Arabic",sans-serif'>Noto Sans Arabic (۱۰۰ تا ۹۰۰)</option>
-<option value='"Cairo",sans-serif'>Cairo (۲۰۰ تا ۹۰۰)</option>
-<option value='"IBM Plex Sans Arabic",sans-serif'>IBM Plex Sans Arabic (۱۰۰ تا ۷۰۰)</option>
-<option value='"Geeza Pro",sans-serif'>Geeza Pro</option>
-</select></label>
-<label><input type="checkbox" id="tnum" checked style="width:auto"> tabular-nums</label>
+<h1>مقایسه‌ی فونت‌ها با متن و اعداد</h1>
+<div class="bar">
+<label>وزن اعداد: <input id="w" type="range" min="100" max="900" step="100" value="600"> <span id="wv">600</span></label>
+<label><input id="tn" type="checkbox"> tabular-nums</label>
 </div>
-<div class="wrap"><table id="t"></table></div>
-<p class="note">برای دیدن وزن‌های مختلف اینترنت لازم است، چون فونت‌ها از Google Fonts لود می‌شوند. فونت سیستم آیفون و Geeza Pro فقط همان وزن‌های ثابتی را دارند که خود iOS برای خط عربی می‌دهد و ممکن است همه‌ی ردیف‌ها شبیه هم دیده شوند. اگر یک فونت ردیف‌هایش یکسان بود، یعنی آن فونت لود نشده یا آن وزن را ندارد.</p>
+<div id="list"></div>
 <script>
-var sizes=[11,12,13,15,17,22,28];
-var weights=[100,200,300,400,500,600,700,800,900];
-var names={100:'Thin',200:'Ultralight',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Heavy',900:'Black'};
-function faDigits(s){return String(s).replace(/\d/g,function(d){return '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.charAt(d)})}
-function fmt(v){var n=String(v).replace(/[^\d]/g,'');if(!n)n='0';n=n.replace(/\B(?=(\d{3})+(?!\d))/g,'\u066C');return faDigits(n)}
-function render(){
-var txt=fmt(document.getElementById('num').value);
-var fam=document.getElementById('font').value.replace(/"/g,"'");
-var tn=document.getElementById('tnum').checked?'tabular-nums':'normal';
-var h='<tr><th>وزن</th>'+sizes.map(function(s){return '<th>'+s+'px</th>'}).join('')+'</tr>';
-weights.forEach(function(w){
-h+='<tr><td class="w">'+w+' · '+names[w]+'</td>'+sizes.map(function(s){
-return '<td class="n" style="font-family:'+fam+';font-weight:'+w+';font-size:'+s+'px;font-variant-numeric:'+tn+'">'+txt+'</td>'}).join('')+'</tr>';
+var FONTS=[["فونت سیستم آیفون", "-apple-system,system-ui,sans-serif"], ["Vazirmatn", "'Vazirmatn',sans-serif"], ["Noto Sans Arabic", "'Noto Sans Arabic',sans-serif"], ["Noto Kufi Arabic", "'Noto Kufi Arabic',sans-serif"], ["Cairo", "'Cairo',sans-serif"], ["IBM Plex Sans Arabic", "'IBM Plex Sans Arabic',sans-serif"], ["Tajawal", "'Tajawal',sans-serif"], ["Almarai", "'Almarai',sans-serif"], ["Readex Pro", "'Readex Pro',sans-serif"]];
+var D='\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9';
+function fa(s){return String(s).replace(/\d/g,function(d){return D.charAt(d)})}
+function th(n){return fa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u066C'))}
+var list=document.getElementById('list');
+FONTS.forEach(function(f){
+var c=document.createElement('div');c.className='card';c.dataset.name=f[0];
+c.innerHTML=
+'<div class="head"><span>'+f[0]+'</span><span class="st"></span></div>'+
+'<div class="sample" style="font-family:'+f[1]+'">'+
+'<div class="kpis">'+
+'<div class="kpi"><small>فروش (ت)</small><b>'+fa('10.7').replace('.','\u066B')+' میلیون</b><i>'+fa(1)+' فاکتور</i></div>'+
+'<div class="kpi"><small>ویزیت</small><b>'+fa(1)+'</b><i>امروز</i></div>'+
+'<div class="kpi"><small>دریافتی (ت)</small><b>'+th(178000)+'</b><i>امروز</i></div></div>'+
+'<div class="goal"><div class="t">هدف فروش این ماه</div>'+
+'<div class="v">'+fa('10.7').replace('.','\u066B')+' از '+fa(700)+' میلیون <span>تومان</span></div>'+
+'<div class="r"><span>عقب‌تر از برنامه</span><b>٪'+fa(2)+'</b></div>'+
+'<div class="r"><span>نیاز روزانه</span><b>'+fa('24.6').replace('.','\u066B')+' میلیون ت</b></div></div>'+
+'<div class="row"><span>سوپر امیرعلی</span><span class="n">'+th(10682000)+' ت</span></div>'+
+'<div class="row"><span>سوپر ایرانیان</span><span class="n">'+th(850000)+' ت</span></div>'+
+'<div class="row"><span>آشپزخانه خورشید</span><span class="n">'+th(1250000)+' ت</span></div>'+
+'<p>مشتری معمولاً «چیتی خمین» را هر '+fa(11)+' روز می‌خرد؛ '+fa(2)+' روز تأخیر دارد.</p>'+
+'<div class="big">'+th(178000)+' ت</div></div>';
+list.appendChild(c);
 });
-document.getElementById('t').innerHTML=h;
+function upd(){
+var w=document.getElementById('w').value,tn=document.getElementById('tn').checked?'tabular-nums':'normal';
+document.getElementById('wv').textContent=w;
+document.documentElement.style.setProperty('--w',w);
+document.documentElement.style.setProperty('--tn',tn);
 }
-['num','font','tnum'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
-render();
+document.getElementById('w').addEventListener('input',upd);
+document.getElementById('tn').addEventListener('input',upd);
+upd();
+function status(){
+document.querySelectorAll('.card').forEach(function(c){
+var f=FONTS.filter(function(x){return x[0]===c.dataset.name})[0];
+var el=c.querySelector('.st');
+if(f[1].indexOf('apple')>-1){el.textContent='سیستم';return}
+var nm=f[1].split(',')[0].replace(/'/g,'');
+var ok=document.fonts.check('600 16px "'+nm+'"','\u06F1\u06F2');
+el.textContent=ok?'لود شد':'لود نشد (فونت جایگزین)';el.className='st '+(ok?'ok':'no');
+});
+}
+document.fonts.ready.then(function(){status();setTimeout(status,1500)});
 </script>
 </body>
 </html>
